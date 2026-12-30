@@ -69,10 +69,10 @@ sandbox:
 
 ## Instabox 快照
 
-1. 开一台 Ubuntu 机器（Instabox 控制台、CLI 或它的 MCP 都行）。
+1. 开一台机器（Instabox 控制台、CLI 或它的 MCP 都行）。免费账号只能用 `agent-browser` 这类模板（Debian 13，4 核 8 GB，系统盘 16 GB），脚本在上面能直接跑。
 2. 把 `install.sh`、`check.sh` 传上去，跑 `sudo bash install.sh`。默认会建 `hold` 用户；Instabox 机器本来就有自己的用户的话，用 `sudo HOLD_USER= bash install.sh` 跳过。
 3. 跑 `bash check.sh`，全部有版本号就对了。
-4. 把这台机器拍成快照，取名比如 `hold-2026-12`。
+4. 把这台机器拍成快照，取名比如 `hold-2026-12`，然后删掉这台临时机器。
 5. 以后每个 bot 从这个快照开一台机器。Warden 的配置：
 
 ```yaml
@@ -92,6 +92,8 @@ sandbox:
 Instabox 的工具不会交给模型，模型只能在这台机器里跑命令、读写文件。
 
 ## 试过的环境
+
+Instabox 免费机器（`agent-browser` 模板，Debian 13）上也装过一遍，约 3 分钟，`check.sh` 全部通过，系统盘从用了 6.3 GB 变成 8.6 GB，拍成了快照 `hold-2026-12`。
 
 Docker（Ubuntu 24.04、x86_64）里完整装过一遍，`check.sh` 全部通过：Python、Rust、Go、C++ 都编译运行了一段小程序，Playwright 截了一张带中文的图；用 `hold` 用户 `pip install`、`pnpm add`、`go install` 都能用，Go 里用 chromedp 能打开网页读标题。
 
