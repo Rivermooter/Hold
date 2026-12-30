@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rivermooter-Hold 装机脚本：在一台干净的 Ubuntu（22.04 / 24.04）或 Debian 12 上
+# Rivermooter-Hold 装机脚本：在一台干净的 Ubuntu（22.04 / 24.04）或 Debian（12 / 13）上
 # 装好 bot 沙箱要用的东西：Python（带常用库）、Rust、Go、Node.js（带 pnpm）、
 # C/C++ 编译工具、ffmpeg、无头浏览器和常用命令行工具，最后写一份环境说明
 # /etc/hold/AGENTS.md，Warden 启动时会读进系统提示词。
@@ -197,7 +197,7 @@ fi
 
 # ---------- 无头浏览器 ----------
 # 用 Chrome for Testing 的 chrome-headless-shell：和 Chrome 同一个内核，只留无头模式，
-# 比完整的 Chromium 小一半。Python 里的 Playwright 直接能用；Node.js、Go
+# 比完整的 Chrome 小。Python 里的 Playwright 直接能用；Node.js、Go
 # （chromedp、rod）用 HOLD_CHROME 指向的路径启动它。
 if [[ "$WITH_BROWSER" == 1 ]]; then
   log "安装无头浏览器"
