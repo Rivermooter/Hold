@@ -1,5 +1,7 @@
 # Rivermooter-Hold
 
+> 这是 [Rivermooter](https://github.com/Rivermooter/Rivermooter) 的一部分。整体架构、已定的事和待办见[交接文档](https://github.com/Rivermooter/Rivermooter/blob/main/HANDOFF.md)。
+
 Rivermooter 的沙箱：bot 跑代码的地方。bot 本身（[Warden](https://github.com/Rivermooter/Warden)）在沙箱外面，通过 `run_code`、`read_file`、`write_file` 这几个工具碰沙箱。
 
 一份装机脚本，两种用法：
